@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.*
+import androidx.navigation.NavHostController
 import com.example.janken2.ui.theme.Janken2Theme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.graphics.Color
@@ -33,11 +35,20 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Janken2Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                val navController = rememberNavController()
+
+                NavHost(
+                    navController = navController,
+                    startDestination = "janken"
+                ) {
+
+                    composable("janken") {
+                        JankenScreen(navController)
+                    }
+
+                    composable("result") {
+                        ResultScreen(navController)
+                    }
                 }
             }
         }
@@ -45,7 +56,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
+fun JankenScreen(navController: NavHostController) {
 
     var pHand_view by remember { mutableStateOf("出す手を選んでください") }
     var cpuHand_view by remember { mutableStateOf("") }
@@ -54,7 +65,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceBetween
+        verticalArrangement = Arrangement.Top
     ) {
         //上部テキスト
         Text(
@@ -63,14 +74,16 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         )
         Text(
             text = "相手の手：$cpuHand_view",
-            modifier = Modifier.padding(top = 120.dp)
+            modifier = Modifier.padding(top = 20.dp)
         )
         Text(
             text = "結果：$result_view",
-            modifier = Modifier.padding(top = 140.dp)
+            modifier = Modifier.padding(top = 20.dp)
         )
         Row(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ){
@@ -117,6 +130,16 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
             }
 
         }
+        Button(
+            onClick = {
+                navController.navigate("result")
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+        ) {
+            Text("戦績を見る")
+        }
 //        Text(
 //            text = "Hello $name!!\n",
 //            modifier = modifier
@@ -151,10 +174,40 @@ fun getResult(phand:String,chand:String):String{
     return "結果無し"
 }
 
+@Composable
+fun ResultScreen(
+    navController: NavHostController
+) {
+
+    Column(
+        modifier = Modifier.fillMaxSize(),
+
+        horizontalAlignment = Alignment.CenterHorizontally,
+
+        verticalArrangement = Arrangement.Center
+    ) {
+
+        Text("戦績画面")
+
+        Button(
+            onClick = {
+                navController.popBackStack()
+            }
+        ) {
+            Text("戻る")
+        }
+    }
+}
+
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
+
     Janken2Theme {
-        Greeting("Android")
+
+        val navController = rememberNavController()
+
+        JankenScreen(navController)
+
     }
 }
