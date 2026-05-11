@@ -78,11 +78,11 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
             Button(
                 onClick = {
                     val cpuHand = getCpuHand()
-                    val result = getResult("グー",cpuHand)
+                    val result = getResult("✊",cpuHand)
                     pHand_view = "グー"
                     cpuHand_view = cpuHand
                     result_view = result
-                    Log.d("Janken", "グーが押されました")
+                    Log.d("Janken", "グーが押されました！")
                 }
             ) {
                 Text("グー")
@@ -96,7 +96,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
                     pHand_view = "チョキ"
                     cpuHand_view = cpuHand
                     result_view = result
-                    Log.d("Janken", "チョキが押されました")
+                    Log.d("Janken", "チョキが押されました！")
                 }
             ) {
                 Text("チョキ")
@@ -110,7 +110,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
                     pHand_view = "パー"
                     cpuHand_view = cpuHand
                     result_view = result
-                    Log.d("Janken", "パーが押されました")
+                    Log.d("Janken", "パーが押されました！")
                 }
             ) {
                 Text("パー")
